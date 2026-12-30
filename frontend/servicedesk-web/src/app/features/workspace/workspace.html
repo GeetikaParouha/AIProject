@@ -1,0 +1,109 @@
+<main class="workspace-shell">
+  <header class="workspace-header">
+    <div class="brand-mark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">ServiceDesk</span>
+    </div>
+
+    <div class="header-actions">
+      @if (user(); as currentUser) {
+        <div class="user-summary">
+          <span class="user-name">{{ currentUser.fullName }}</span>
+          <span class="user-email">{{ currentUser.email }}</span>
+        </div>
+      }
+      <button type="button" class="header-button" (click)="logout()" [disabled]="isLoggingOut()">
+        {{ isLoggingOut() ? 'Signing out...' : 'Sign out' }}
+      </button>
+    </div>
+  </header>
+
+  <section class="workspace-main" aria-labelledby="workspace-title">
+    <div class="workspace-intro">
+      <p class="workspace-kicker">Protected workspace</p>
+      <h1 id="workspace-title">Your ServiceDesk workspace</h1>
+      <p class="workspace-lead">
+        You are signed in. This area is protected by your active session and current role.
+      </p>
+    </div>
+
+    @if (actionProblem(); as error) {
+      <div class="workspace-alert" role="alert">
+        <strong>{{ error.title }}</strong>
+        <span>{{ error.detail }}</span>
+      </div>
+    }
+
+    @if (isLoading()) {
+      <mat-card appearance="outlined" class="workspace-card">
+        <mat-card-content>
+          <p role="status">Loading your account...</p>
+        </mat-card-content>
+      </mat-card>
+    } @else if (pageProblem(); as error) {
+      <mat-card appearance="outlined" class="workspace-card">
+        <mat-card-content>
+          <div class="workspace-alert" role="alert">
+            <strong>{{ error.title }}</strong>
+            <span>{{ error.detail }}</span>
+          </div>
+          <div class="workspace-actions">
+            <button type="button" class="primary-button" (click)="loadProfile()">Try again</button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    } @else if (user(); as currentUser) {
+      <div class="workspace-grid">
+        <mat-card appearance="outlined" class="workspace-card">
+          <mat-card-content>
+            <h2>Your account</h2>
+            <dl class="profile-list">
+              <div>
+                <dt>Full name</dt>
+                <dd>{{ currentUser.fullName }}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>{{ currentUser.email }}</dd>
+              </div>
+              <div>
+                <dt>Employee ID</dt>
+                <dd>{{ currentUser.employeeId }}</dd>
+              </div>
+              <div>
+                <dt>Roles</dt>
+                <dd class="chips">
+                  @for (role of currentUser.roles; track role) {
+                    <span class="chip">{{ role }}</span>
+                  }
+                </dd>
+              </div>
+              <div>
+                <dt>Elevated permissions</dt>
+                <dd class="chips">
+                  @if (currentUser.permissions.length === 0) {
+                    <span class="muted">No elevated permissions</span>
+                  } @else {
+                    @for (permission of currentUser.permissions; track permission) {
+                      <span class="chip chip--permission">{{ permission }}</span>
+                    }
+                  }
+                </dd>
+              </div>
+            </dl>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card appearance="outlined" class="workspace-card">
+          <mat-card-content>
+            <h2>Next up</h2>
+            <p>
+              Authentication and your protected account session are active. Tickets, queues and
+              support workflows will appear here in later milestones.
+            </p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }
+  </section>
+</main>
