@@ -1,0 +1,13 @@
+{
+  "/api": {
+    "target": "https://localhost:7058",
+    "secure": true,
+    "changeOrigin": false
+  },
+  "/hubs": {
+    "target": "https://localhost:7058",
+    "secure": true,
+    "changeOrigin": false,
+    "ws": true
+  }
+}

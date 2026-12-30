@@ -1,0 +1,52 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+:root {
+  --sd-navy-950: #0b1730;
+  --sd-navy-900: #10213f;
+  --sd-blue-600: #2563eb;
+  --sd-slate-900: #0f172a;
+  --sd-slate-700: #334155;
+  --sd-slate-500: #64748b;
+  --sd-slate-200: #e2e8f0;
+  --sd-slate-50: #f4f6fb;
+  --sd-white: #ffffff;
+  --sd-font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--sd-slate-50);
+  color: var(--sd-slate-900);
+  font-family: var(--sd-font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}

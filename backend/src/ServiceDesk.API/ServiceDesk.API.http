@@ -1,0 +1,6 @@
+@ServiceDesk_HostAddress = https://localhost:7058
+
+GET {{ServiceDesk_HostAddress}}/health/live
+Accept: text/plain
+
+###
